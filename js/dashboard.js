@@ -314,7 +314,7 @@ async function setStatus(id, status) {
   await loadAppointments();
 }
 
-// ===== Popups (Fixed and locked to current scroll position) =====
+// ===== Popups =====
 function openModal(title, text, buttons) {
   $("modalTitle").textContent = title;
   $("modalText").textContent = text;
@@ -521,10 +521,13 @@ $("langBtn").addEventListener("click", () => {
   render();
 });
 
-$("logoutBtn").addEventListener("click", async () => {
+const handleLogout = async () => {
   await db.auth.signOut();
   location.replace("login.html");
-});
+};
+
+$("logoutBtn").addEventListener("click", handleLogout);
+$("trialLogoutBtn").addEventListener("click", handleLogout);
 
 // ===== Start =====
 async function init() {
