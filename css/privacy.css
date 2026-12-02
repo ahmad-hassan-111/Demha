@@ -1,0 +1,127 @@
+/* ===== Privacy page ===== */
+.privacy-main {
+  padding: 3rem 0 4.5rem;
+  background: var(--bg);
+  min-height: 100vh;
+}
+.privacy-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 2.5rem 2.25rem;
+  box-shadow: var(--shadow);
+}
+.privacy-badge {
+  display: inline-block;
+  padding: 0.25rem 0.85rem;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-family: var(--font-btn);
+  font-weight: 700;
+  font-size: 0.8rem;
+  border-radius: 999px;
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.privacy-title {
+  font-size: 2.2rem;
+  color: var(--blue);
+  margin-bottom: 0.25rem;
+}
+.privacy-updated {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+.privacy-summary {
+  padding: 1rem 1.25rem;
+  background: var(--blue-soft);
+  border-inline-start: 4px solid var(--blue);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+.privacy-summary strong {
+  color: var(--blue);
+}
+.privacy-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.privacy-toc a {
+  padding: 0.35rem 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--blue);
+  font-family: var(--font-btn);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+.privacy-toc a:hover {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+}
+.privacy-card section {
+  scroll-margin-top: 85px;
+}
+.privacy-card h2 {
+  color: var(--blue);
+  font-size: 1.35rem;
+  margin: 1.75rem 0 0.6rem;
+}
+.privacy-card p {
+  color: var(--text);
+  line-height: 1.75;
+  margin-bottom: 0.85rem;
+}
+.privacy-card ul {
+  padding-inline-start: 1.5rem;
+  margin-bottom: 1rem;
+}
+.privacy-card li {
+  color: var(--text);
+  line-height: 1.75;
+  margin-bottom: 0.5rem;
+}
+.privacy-card a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+.privacy-card a:hover {
+  text-decoration: underline;
+}
+.privacy-card strong {
+  color: var(--blue);
+}
+.privacy-contact-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-top: 0.75rem;
+}
+.privacy-contact-box p {
+  margin-bottom: 0.4rem;
+}
+.privacy-contact-box p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .privacy-card {
+    padding: 1.5rem 1.25rem;
+  }
+  .privacy-title {
+    font-size: 1.7rem;
+  }
+}

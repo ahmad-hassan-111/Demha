@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | Demha</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/loader.css">
+</head>
+<body>
+    <!-- Loading animation -->
+  <div id="loader" class="demha-loader" role="status" aria-live="polite" aria-label="Loading">
+    <div class="demha-loader-box">
+      <div class="demha-spinner"></div>
+    </div>
+  </div>
+  <script src="js/loader.js"></script>
+
+  <div class="split">
+
+    <!-- Left side -->
+    <aside class="side">
+      <a class="brand" href="index.html">Demha</a>
+      <div class="side-body">
+        <h1 data-i18n="side_title"></h1>
+        <p class="side-text" data-i18n="side_text"></p>
+        <ul class="points">
+          <li data-i18n="point1"></li>
+          <li data-i18n="point2"></li>
+          <li data-i18n="point3"></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Right side -->
+    <main class="main">
+      <div class="main-top">
+        <button id="langBtn" class="btn btn-outline btn-small" type="button"></button>
+      </div>
+
+      <div class="form-wrap">
+        <h2 id="formTitle" data-i18n="login_title"></h2>
+        <p id="formSub" class="form-sub" data-i18n="login_sub"></p>
+
+        <div id="msg" class="msg" hidden></div>
+
+        <form id="authForm" novalidate>
+          <div class="field" id="field-email">
+            <label for="email" data-i18n="label_email"></label>
+            <input id="email" type="email" dir="ltr" autocomplete="email">
+          </div>
+
+          <div class="field" id="field-password">
+            <label for="password" data-i18n="label_password"></label>
+            <div class="pw">
+              <input id="password" type="password" dir="ltr" autocomplete="current-password">
+              <button id="togglePw" class="pw-toggle" type="button" data-i18n="show"></button>
+            </div>
+          </div>
+
+          <div class="field" id="field-confirm" hidden>
+            <label for="confirm" data-i18n="label_confirm"></label>
+            <div class="pw">
+              <input id="confirm" type="password" dir="ltr" autocomplete="new-password">
+              <button id="toggleConfirmPw" class="pw-toggle" type="button" data-i18n="show"></button>
+            </div>
+          </div>
+
+          <div class="field agree-field" id="field-agree" hidden>
+            <label class="agree-label" for="agreeCheck">
+              <input id="agreeCheck" type="checkbox">
+              <span id="agreeText"></span>
+            </label>
+          </div>
+
+          <button id="submitBtn" class="btn btn-primary btn-block" type="submit" data-i18n="login_btn"></button>
+        </form>
+
+        <div class="links">
+          <button id="linkForgot" class="link" type="button" data-i18n="link_forgot"></button>
+          <button id="linkSignup" class="link" type="button" data-i18n="link_to_signup"></button>
+          <button id="linkLogin" class="link" type="button" data-i18n="link_to_login" hidden></button>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

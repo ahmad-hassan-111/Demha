@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up your business | Demha</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/setup.css">
+  <link rel="stylesheet" href="css/loader.css">
+</head>
+<body>
+  <!-- Loading animation -->
+  <div id="loader" class="demha-loader" role="status" aria-live="polite" aria-label="Loading">
+    <div class="demha-loader-box">
+      <div class="demha-spinner"></div>
+    </div>
+  </div>
+  <script src="js/loader.js"></script>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">Demha</a>
+    <div class="top-actions">
+      <button id="langBtn" class="btn btn-light btn-small" type="button"></button>
+      <button id="logoutBtn" class="btn btn-light btn-small" type="button" data-i18n="logout">Log out</button>
+    </div>
+  </header>
+
+  <div class="progress"><div id="bar" class="bar"></div></div>
+
+  <main id="wizard" class="wizard" hidden>
+    <p id="stepCount" class="step-count"></p>
+
+    <form id="stepForm" novalidate>
+      <div id="stepCard" class="step-card">
+        <h1 id="stepTitle" class="step-title"></h1>
+        <p id="stepSub" class="step-sub"></p>
+        <div id="stepBody"></div>
+      </div>
+
+      <div id="error" class="error" role="alert" hidden></div>
+
+      <div class="nav">
+        <button id="backBtn" class="btn btn-outline" type="button" data-i18n="back">Back</button>
+        <button id="nextBtn" class="btn btn-primary" type="submit"></button>
+      </div>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/business-data.js"></script>
+  <script src="js/setup.js"></script>
+</body>
+</html>

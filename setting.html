@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings | Demha</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/setting.css">
+  <link rel="stylesheet" href="css/loader.css">
+</head>
+<body>
+
+  <!-- Loading animation -->
+  <div id="loader" class="demha-loader" role="status" aria-live="polite" aria-label="Loading">
+    <div class="demha-loader-box">
+      <div class="demha-spinner"></div>
+    </div>
+  </div>
+  <script src="js/loader.js"></script>
+
+  <div id="app" hidden>
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <a class="brand" href="dashboard.html">Demha</a>
+        <div class="top-actions">
+          <a class="btn btn-light btn-small" href="dashboard.html" data-i18n="back_dashboard">Back to Dashboard</a>
+          <button id="langBtn" class="btn btn-light btn-small" type="button"></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="settings-header">
+        <h1 class="page-title" data-i18n="set_page_title">Business Settings</h1>
+        <p class="page-sub" data-i18n="set_page_sub">Update your business details, timing, services, and booking preferences.</p>
+      </div>
+
+      <form id="settingsForm" class="settings-form" novalidate>
+
+        <!-- Section 1: Business Information -->
+        <section class="set-card">
+          <h2 class="set-card-title" data-i18n="sec_info">Business Information</h2>
+
+          <div class="field">
+            <label class="label" for="fName" data-i18n="lbl_biz_name">Business Name</label>
+            <input id="fName" class="input" type="text" maxlength="80" required>
+          </div>
+
+          <div class="field">
+            <label class="label" for="fType" data-i18n="lbl_biz_type">Business Type</label>
+            <select id="fType" class="input"></select>
+          </div>
+
+          <div id="customTypeWrap" class="field" hidden>
+            <label class="label" for="fCustomType" data-i18n="lbl_custom_type">Specify Business Type</label>
+            <input id="fCustomType" class="input" type="text" maxlength="60">
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="label" for="fPhone" data-i18n="lbl_phone">WhatsApp / Phone Number</label>
+              <input id="fPhone" class="input" type="tel" dir="ltr" maxlength="30">
+            </div>
+            <div class="field">
+              <label class="label" for="fCity" data-i18n="lbl_city">City (optional)</label>
+              <input id="fCity" class="input" type="text" maxlength="60">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="fAddress" data-i18n="lbl_address">Address</label>
+            <input id="fAddress" class="input" type="text" maxlength="160">
+          </div>
+
+          <div class="field">
+            <label class="label" for="fReview" data-i18n="lbl_review">Google Review Link</label>
+            <input id="fReview" class="input" type="url" dir="ltr" placeholder="https://...">
+          </div>
+        </section>
+
+        <!-- Section 2: Services -->
+        <section class="set-card">
+          <h2 class="set-card-title" data-i18n="sec_services">Services Offered</h2>
+          <p class="set-card-sub" data-i18n="sec_services_sub">Tap a service to remove it, or add new ones below.</p>
+
+          <div id="serviceChips" class="chips"></div>
+
+          <div class="add-row">
+            <input id="newServiceInput" class="input" type="text" maxlength="60" data-i18n-placeholder="ph_add_service">
+            <button id="addServiceBtn" class="btn btn-outline" type="button" data-i18n="add">Add</button>
+          </div>
+        </section>
+
+        <!-- Section 3: Working Days & Timing -->
+        <section class="set-card">
+          <h2 class="set-card-title" data-i18n="sec_timing">Working Days &amp; Hours</h2>
+
+          <div class="field">
+            <span class="label" data-i18n="lbl_working_days">Open Days</span>
+            <div id="dayChips" class="chips"></div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label class="label" for="fOpen" data-i18n="lbl_open">Opens at</label>
+              <input id="fOpen" class="input" type="time">
+            </div>
+            <div class="field">
+              <label class="label" for="fClose" data-i18n="lbl_close">Closes at</label>
+              <input id="fClose" class="input" type="time">
+            </div>
+            <div class="field">
+              <label class="label" for="fSlot" data-i18n="lbl_slot">Booking Duration</label>
+              <select id="fSlot" class="input">
+                <option value="15">15 mins</option>
+                <option value="30">30 mins</option>
+                <option value="45">45 mins</option>
+                <option value="60">60 mins</option>
+                <option value="90">90 mins</option>
+                <option value="120">120 mins</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field toggle-field">
+            <label class="check-label">
+              <input id="fHasBreak" type="checkbox">
+              <span data-i18n="lbl_has_break">Take a daily break</span>
+            </label>
+          </div>
+
+          <div id="breakTimesWrap" class="grid-2" hidden>
+            <div class="field">
+              <label class="label" for="fBreakStart" data-i18n="lbl_break_start">Break Starts</label>
+              <input id="fBreakStart" class="input" type="time">
+            </div>
+            <div class="field">
+              <label class="label" for="fBreakEnd" data-i18n="lbl_break_end">Break Ends</label>
+              <input id="fBreakEnd" class="input" type="time">
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Customer Form Preferences -->
+        <section class="set-card">
+          <h2 class="set-card-title" data-i18n="sec_prefs">Booking Form Preferences</h2>
+
+          <div class="field toggle-field">
+            <label class="check-label">
+              <input id="fAllowNote" type="checkbox">
+              <span data-i18n="lbl_allow_note">Allow customers to write a short note</span>
+            </label>
+          </div>
+
+          <div id="noteLenWrap" class="field" hidden>
+            <label class="label" for="fNoteMax" data-i18n="lbl_note_len">Maximum Note Length</label>
+            <select id="fNoteMax" class="input">
+              <option value="100">100 characters</option>
+              <option value="200">200 characters</option>
+              <option value="300">300 characters</option>
+            </select>
+          </div>
+
+          <div class="field toggle-field">
+            <label class="check-label">
+              <input id="fAskGender" type="checkbox">
+              <span data-i18n="lbl_ask_gender">Ask for customer's gender</span>
+            </label>
+          </div>
+
+          <div class="field toggle-field">
+            <label class="check-label">
+              <input id="fAskAge" type="checkbox">
+              <span data-i18n="lbl_ask_age">Ask for customer's age</span>
+            </label>
+          </div>
+        </section>
+
+        <div id="errorBox" class="error" role="alert" hidden></div>
+
+        <div class="save-bar">
+          <button id="saveBtn" class="btn btn-primary btn-lg" type="submit" data-i18n="save_changes">Save Changes</button>
+        </div>
+
+      </form>
+    </main>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/business-data.js"></script>
+  <script src="js/setting.js"></script>
+</body>
+</html>

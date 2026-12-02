@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book an appointment</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/book.css">
+  <link rel="stylesheet" href="css/loader.css">
+</head>
+<body>
+    <!-- Loading animation -->
+  <div id="loader" class="demha-loader" role="status" aria-live="polite" aria-label="Loading">
+    <div class="demha-loader-box">
+      <div class="demha-spinner"></div>
+    </div>
+  </div>
+  <script src="js/loader.js"></script>
+
+  <div id="notFound" class="center" hidden>
+    <h1 data-i18n="nf_title"></h1>
+    <p data-i18n="nf_text"></p>
+  </div>
+
+  <div id="page" class="split" hidden>
+
+    <!-- Left side: the business -->
+    <aside class="side">
+      <span id="bizType" class="type-tag"></span>
+      <div class="side-body">
+        <h1 id="bizName"></h1>
+        <div id="bizMeta" class="meta"></div>
+      </div>
+      <div class="side-foot">
+        <span data-i18n="powered">Powered by</span> <a href="index.html">Demha</a>
+      </div>
+    </aside>
+
+    <!-- Right side: the booking steps -->
+    <main class="main">
+      <div class="main-top">
+        <button id="langBtn" class="btn btn-outline btn-small" type="button"></button>
+      </div>
+
+      <div class="wizard">
+
+        <!-- Welcome screen -->
+        <div id="welcome" class="welcome">
+          <p class="eyebrow" data-i18n="w_eyebrow"></p>
+          <h2 id="welcomeTitle" class="welcome-title"></h2>
+          <p class="welcome-text" data-i18n="w_text"></p>
+          <button id="startBtn" class="btn btn-primary btn-start" type="button" data-i18n="w_btn"></button>
+        </div>
+
+        <!-- Booking steps -->
+        <div id="stepsWrap" hidden>
+          <div class="progress"><div id="bar" class="bar"></div></div>
+
+          <div id="flow">
+            <p id="stepCount" class="step-count"></p>
+
+            <form id="stepForm" novalidate>
+              <div id="stepCard" class="step-card">
+                <h2 id="stepTitle" class="step-title"></h2>
+                <p id="stepSub" class="step-sub"></p>
+                <div id="stepBody"></div>
+              </div>
+
+              <div id="summary" class="summary" hidden>
+                <div class="summary-label" data-i18n="s_summary"></div>
+                <div id="summaryText"></div>
+              </div>
+
+              <div id="error" class="error" role="alert" hidden></div>
+
+              <!-- hidden spam trap -->
+              <input id="fWebsite" class="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <div class="nav">
+                <button id="backBtn" class="btn btn-outline" type="button" data-i18n="back">Back</button>
+                <button id="nextBtn" class="btn btn-primary" type="submit"></button>
+              </div>
+            </form>
+          </div>
+
+          <div id="doneView" class="done" hidden>
+            <div class="done-icon">&#10003;</div>
+            <h2 data-i18n="ok_title"></h2>
+            <p id="doneText" class="done-text"></p>
+            <div id="doneSummary" class="summary"></div>
+            <button id="againBtn" class="btn btn-outline" type="button" data-i18n="ok_again"></button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/business-data.js"></script>
+  <script src="js/book.js"></script>
+</body>
+</html>

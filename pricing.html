@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing | Demha</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/loader.css">
+</head>
+<body>
+
+  <!-- Loading animation -->
+  <div id="loader" class="demha-loader" role="status" aria-live="polite" aria-label="Loading">
+    <div class="demha-loader-box">
+      <div class="demha-spinner"></div>
+    </div>
+  </div>
+  <script src="js/loader.js"></script>
+
+  <!-- Top bar -->
+  <header class="nav">
+    <div class="nav-in">
+      <a class="brand" href="index.html">Demha</a>
+      <div class="nav-actions">
+        <button id="langBtn" class="btn btn-light btn-small" type="button"></button>
+        <a class="btn btn-light btn-small" href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pricing-main" style="padding: 4rem 1.25rem 5rem; background: var(--bg); min-height: 100vh;">
+    <div class="wrap" style="max-width: 900px; margin: 0 auto; text-align: center;">
+      
+      <div style="margin-bottom: 3rem;">
+        <span class="privacy-badge" style="display:inline-block; padding:0.25rem 0.85rem; background:var(--blue-soft); color:var(--blue); font-family:var(--font-btn); font-weight:700; font-size:0.8rem; border-radius:999px; margin-bottom:0.8rem; text-transform:uppercase; letter-spacing:0.8px;" data-i18n="badge_pricing">Simple Pricing</span>
+        <h1 style="font-size: 2.5rem; color: var(--blue); margin-bottom: 0.5rem;" data-i18n="pricing_title">Choose the right plan for your business</h1>
+        <p style="color: var(--muted); font-size: 1.1rem;" data-i18n="pricing_sub">Start with a 7-day free trial. Upgrade anytime to keep growing.</p>
+      </div>
+
+      <!-- Current Plan Status Box -->
+      <div id="currentPlanBox" style="background:#fff; border:1px solid var(--line); border-radius:12px; padding:1.25rem; margin-bottom:2.5rem; display:flex; align-items:center; justify-content:space-between; box-shadow:var(--shadow);" hidden>
+        <div>
+          <strong style="color:var(--blue);" data-i18n="current_plan_label">Current Plan:</strong> 
+          <span id="currentPlanName" style="font-weight:700; text-transform:capitalize; margin-inline-start:0.5rem;">Free Trial</span>
+        </div>
+        <div id="currentPlanMeta" style="color:var(--muted); font-size:0.9rem;"></div>
+      </div>
+
+      <!-- Pricing Cards Grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; text-align: left;">
+        
+        <!-- Monthly Pro Plan -->
+        <div style="background:#fff; border:1px solid var(--line); border-radius:16px; padding:2rem; box-shadow:var(--shadow); display:flex; flex-direction:column;">
+          <h3 style="font-size:1.4rem; color:var(--blue); margin-bottom:0.5rem;" data-i18n="plan_monthly_title">Monthly Pro</h3>
+          <p style="color:var(--muted); font-size:0.95rem; margin-bottom:1.5rem;" data-i18n="plan_monthly_sub">For businesses wanting flexible month-to-month access.</p>
+          <div style="font-size:2.2rem; font-weight:700; color:var(--blue); margin-bottom:1.5rem;">
+            1,499 <span style="font-size:1rem; font-weight:600; color:var(--muted);" data-i18n="per_month">PKR / month</span>
+          </div>
+          <ul style="list-style:none; padding:0; margin-bottom:2rem; flex:1; display:flex; flex-direction:column; gap:0.75rem;">
+            <li style="position:relative; padding-inline-start:1.5rem;" data-i18n="feat_unlimited">✓ Unlimited online bookings</li>
+            <li style="position:relative; padding-inline-start:1.5rem;" data-i18n="feat_whatsapp">✓ Instant WhatsApp confirmations</li>
+            <li style="position:relative; padding-inline-start:1.5rem;" data-i18n="feat_reviews">✓ Google review collection automation</li>
+            <li style="position:relative; padding-inline-start:1.5rem;" data-i18n="feat_support">✓ Standard support</li>
+          </ul>
+          <button id="btnMonthly" class="btn btn-outline btn-block" style="width:150px; padding:0.8rem; text-align:center;" type="button" data-i18n="btn_choose_monthly">Choose Monthly</button>
+        </div>
+
+        <!-- Yearly Pro Plan -->
+        <div style="background:#fff; border:2px solid var(--orange); border-radius:16px; padding:2rem; box-shadow:0 10px 30px rgba(249,115,22,0.15); display:flex; flex-direction:column; position:relative;">
+          <span style="position:absolute; top:-12px; right:20px; background:var(--orange); color:#fff; font-size:0.75rem; font-weight:700; padding:0.25rem 0.75rem; border-radius:999px; text-transform:uppercase; letter-spacing:0.5px;" data-i18n="badge_best_value">Best Value</span>
+          
+          <h3 style="font-size:1.4rem; color:var(--blue); margin-bottom:0.5rem;" data-i18n="plan_yearly_title">Yearly Pro</h3>
+          <p style="color:var(--muted); font-size:0.95rem; margin-bottom:1.5rem;" data-i18n="plan_yearly_sub">Commit for a year and maximize your savings.</p>
+          <div style="font-size:2.2rem; font-weight:700; color:var(--orange); margin-bottom:0.25rem;">
+            14,999 <span style="font-size:1rem; font-weight:600; color:var(--muted);" data-i18n="per_year">PKR / year</span>
+          </div>
+          <div style="font-size:0.85rem; color:#C2410C; font-weight:600; margin-bottom:1.5rem;" data-i18n="save_note">Saves 2,989 PKR compared to monthly</div>
+          <ul style="list-style:none; padding:0; margin-bottom:2rem; flex:1; display:flex; flex-direction:column; gap:0.75rem;">
+            <li style="position:relative; padding-inline-start:1.5rem;" data-i18n="feat_unlimited">✓ Unlimited online bookings</li>
+            <li style="position:relative; padding-inline-start:1.5rem;" data-i18n="feat_whatsapp">✓ Instant WhatsApp confirmations</li>
+            <li style="position:relative; padding-inline-start:1.5rem;" data-i18n="feat_reviews">✓ Google review collection automation</li>
+            <li style="position:relative; padding-inline-start:1.5rem;" data-i18n="feat_priority">✓ Priority customer support</li>
+          </ul>
+          <button id="btnYearly" class="btn btn-primary btn-block" style="width:150px; padding:0.8rem; text-align:center;" type="button" data-i18n="btn_choose_yearly">Choose Yearly</button>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/lang.js"></script>
+  <script>
+    Object.assign(I18N.en, {
+      nav_dashboard: "Dashboard",
+      badge_pricing: "Simple Pricing",
+      pricing_title: "Choose the right plan for your business",
+      pricing_sub: "Start with a 7-day free trial. Upgrade anytime to keep growing.",
+      current_plan_label: "Current Plan:",
+      plan_monthly_title: "Monthly Pro",
+      plan_monthly_sub: "For businesses wanting flexible month-to-month access.",
+      per_month: "PKR / month",
+      plan_yearly_title: "Yearly Pro",
+      plan_yearly_sub: "Commit for a year and maximize your savings.",
+      per_year: "PKR / year",
+      save_note: "Saves 2,989 PKR compared to monthly",
+      badge_best_value: "Best Value",
+      feat_unlimited: "Unlimited online bookings",
+      feat_whatsapp: "Instant WhatsApp confirmations",
+      feat_reviews: "Google review collection automation",
+      feat_support: "Standard support",
+      feat_priority: "Priority customer support",
+      btn_choose_monthly: "Choose Monthly",
+      btn_choose_yearly: "Choose Yearly"
+    });
+
+    Object.assign(I18N.ur, {
+      nav_dashboard: "ڈیش بورڈ",
+      badge_pricing: "سادہ قیمتیں",
+      pricing_title: "اپنے کاروبار کے لیے بہترین پلان چنیں",
+      pricing_sub: "7 دن کے مفت ٹرائل سے شروع کریں۔ ترقی جاری رکھنے کے لیے جب چاہیں اپ گریڈ کریں۔",
+      current_plan_label: "موجودہ پلان:",
+      plan_monthly_title: "ماہانہ پرو",
+      plan_monthly_sub: "ان کاروباروں کے لیے جو ماہانہ سہولت چاہتے ہیں۔",
+      per_month: "روپے / ماہ",
+      plan_yearly_title: "سالانہ پرو",
+      plan_yearly_sub: "ایک سال کے لیے عزم کریں اور زیادہ سے زیادہ بچت کریں۔",
+      per_year: "روپے / سال",
+      save_note: "ماہانہ کے مقابلے میں 2,989 روپے کی بچت",
+      badge_best_value: "بہترین قیمت",
+      feat_unlimited: "لامحدود آن لائن بکنگز",
+      feat_whatsapp: "فوری واٹس ایپ تصدیق",
+      feat_reviews: "گوگل ریویو حاصل کرنے کا خودکار نظام",
+      feat_support: "معیاری سپورٹ",
+      feat_priority: "ترجیحی کسٹمر سپورٹ",
+      btn_choose_monthly: "ماہانہ چنیں",
+      btn_choose_yearly: "سالانہ چنیں"
+    });
+
+    const $ = (id) => document.getElementById(id);
+
+    async function initPricing() {
+      applyLang();
+      $("langBtn").textContent = getLang() === "en" ? "اردو" : "English";
+
+      const { data: { session } } = await db.auth.getSession();
+      if (session) {
+        const { data: biz } = await db.from("businesses").select("subscription_status, trial_ends_at").eq("owner_id", session.user.id).maybeSingle();
+        if (biz) {
+          $("currentPlanBox").hidden = false;
+          $("currentPlanName").textContent = biz.subscription_status || "Trial";
+        }
+      }
+
+      $("loader").hidden = true;
+    }
+
+    $("langBtn").addEventListener("click", () => {
+      setLang(getLang() === "en" ? "ur" : "en");
+      $("langBtn").textContent = getLang() === "en" ? "اردو" : "English";
+    });
+
+    $("btnMonthly").addEventListener("click", () => {
+      alert(getLang() === "ur" ? "ادائیگی کا گیٹ وے جلد آرہا ہے!" : "Payment gateway integration coming soon!");
+    });
+    $("btnYearly").addEventListener("click", () => {
+      alert(getLang() === "ur" ? "ادائیگی کا گیٹ وے جلد آرہا ہے!" : "Payment gateway integration coming soon!");
+    });
+
+    initPricing();
+  </script>
+</body>
+</html>

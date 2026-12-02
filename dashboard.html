@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demha | Dashboard</title>
+  <meta name="description" content="Manage your appointments, confirm bookings on WhatsApp, and collect Google reviews.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/loader.css">
+</head>
+<body>
+
+  <!-- Loading animation -->
+  <div id="loader" class="demha-loader" role="status" aria-live="polite" aria-label="Loading">
+    <div class="demha-loader-box">
+      <div class="demha-spinner"></div>
+    </div>
+  </div>
+  <script src="js/loader.js"></script>
+
+  <!-- App wrapper -->
+  <div id="app" hidden>
+    <!-- ===== Top bar ===== -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <a class="brand" href="dashboard.html">Demha</a>
+        <div class="biz-name" id="bizName"></div>
+        <div class="top-actions">
+          <button id="langBtn" class="btn btn-light btn-small" type="button">اردو</button>
+          <button id="logoutBtn" class="btn btn-light btn-small" type="button" data-i18n="logout">Log out</button>
+        </div>
+      </div>
+      <div class="link-strip">
+        <span class="link-label" data-i18n="link_label">Your booking link:</span>
+        <div class="link-box">
+          <span id="linkText" class="link-text"></span>
+          <button id="copyBtn" class="btn btn-primary btn-small" type="button" data-i18n="copy_btn">Copy link</button>
+        </div>
+        <span class="link-hint" data-i18n="link_hint">Share this link on WhatsApp, Facebook, or your business card.</span>
+      </div>
+    </header>
+
+    <!-- ===== Main Container ===== -->
+    <main class="container">
+      <!-- Stats row -->
+      <section class="stats">
+        <div class="stat">
+          <div class="stat-num" data-count="today">0</div>
+          <div class="stat-label"><span class="l-full" data-i18n="stat_today">Today</span><span class="l-short">Today</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-count="week">0</div>
+          <div class="stat-label"><span class="l-full" data-i18n="stat_week">Next 7 days</span><span class="l-short">7 days</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-count="pending">0</div>
+          <div class="stat-label"><span class="l-full" data-i18n="stat_pending">Pending</span><span class="l-short">Pending</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-count="confirmed">0</div>
+          <div class="stat-label"><span class="l-full" data-i18n="stat_confirmed">Confirmed</span><span class="l-short">Conf.</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-count="completed">0</div>
+          <div class="stat-label"><span class="l-full" data-i18n="stat_completed">Completed</span><span class="l-short">Comp.</span></div>
+        </div>
+      </section>
+
+      <!-- Panel -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="title-row">
+            <h1 class="panel-title" data-i18n="panel_title">Bookings</h1>
+            <button id="refreshBtn" class="btn btn-outline btn-small" type="button" data-i18n="refresh">Refresh</button>
+          </div>
+          <div class="toolbar">
+            <div class="chips" id="chips">
+              <button type="button" class="chip active" data-filter="all"><span data-i18n="filter_all">All</span> <span class="n" data-count="all">0</span></button>
+              <button type="button" class="chip" data-filter="today"><span data-i18n="filter_today">Today</span> <span class="n" data-count="today">0</span></button>
+              <button type="button" class="chip" data-filter="week"><span data-i18n="filter_week">Next 7 days</span> <span class="n" data-count="week">0</span></button>
+              <button type="button" class="chip" data-filter="pending"><span data-i18n="status_pending">Pending</span> <span class="n" data-count="pending">0</span></button>
+              <button type="button" class="chip" data-filter="confirmed"><span data-i18n="status_confirmed">Confirmed</span> <span class="n" data-count="confirmed">0</span></button>
+              <button type="button" class="chip" data-filter="completed"><span data-i18n="status_completed">Completed</span> <span class="n" data-count="completed">0</span></button>
+              <button type="button" class="chip" data-filter="cancelled"><span data-i18n="status_cancelled">Cancelled</span> <span class="n" data-count="cancelled">0</span></button>
+            </div>
+            <div class="search">
+              <input type="text" id="search" placeholder="Search bookings..." data-i18n-placeholder="search_placeholder" aria-label="Search bookings">
+              <button type="button" id="clearSearch" class="clear-btn" hidden>&times;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="count-line" id="countLine">No bookings</div>
+        <div class="rows" id="rows"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== Modal Popup ===== -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box">
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- ===== Trial Ended Modal ===== -->
+  <div id="trialModal" class="modal" hidden>
+    <div class="modal-box" style="text-align: center;">
+      <h2 style="color: #C2410C; margin-bottom: 1rem; font-size: 1.8rem;" data-i18n="trial_end_title">Your Free Trial Has Ended</h2>
+      <p style="color: #475569; margin-bottom: 1.5rem; line-height: 1.5;" data-i18n="trial_end_desc">To keep managing your bookings and accessing your dashboard, please upgrade to a Pro plan.</p>
+      <a href="pricing.html" style="display: inline-block; padding: 0.8rem 1.5rem; background: #F97316; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; width: 100%;" data-i18n="trial_end_btn">View Pricing & Upgrade</a>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

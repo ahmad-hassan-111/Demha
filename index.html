@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demha | Online bookings for local businesses</title>
+  <meta name="description" content="Demha gives local businesses one simple booking link. Customers book online, you confirm on WhatsApp in one click, and you collect more Google reviews.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/loader.css">
+</head>
+<body>
+
+  <!-- Loading animation -->
+  <div id="loader" class="demha-loader" role="status" aria-live="polite" aria-label="Loading">
+    <div class="demha-loader-box">
+      <div class="demha-spinner"></div>
+    </div>
+  </div>
+  <script src="js/loader.js"></script>
+
+  <!-- ===== Top bar ===== -->
+  <header class="nav" id="top">
+    <div class="nav-in">
+      <a class="brand" href="index.html">Demha</a>
+
+      <nav id="navLinks" class="nav-links">
+        <a href="#home" data-i18n="nav_home">Home</a>
+        <a href="#how" data-i18n="nav_how">How it works</a>
+        <a href="#benefits" data-i18n="nav_benefits">Benefits</a>
+        <a href="pricing.html" data-i18n="nav_pricing">Pricing</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langBtn" class="btn btn-light btn-small" type="button"></button>
+        <a id="navLogin" class="btn btn-light btn-small" href="login.html" data-i18n="nav_login">Log in</a>
+        <a id="navStart" class="btn btn-primary btn-small nav-start" href="login.html?mode=signup" data-i18n="cta_start">Start free</a>
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== Hero ===== -->
+    <section id="home" class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow" data-i18n="hero_eyebrow">Simple Appointment Booking</p>
+          <h1 data-i18n="hero_title">Get bookings without the phone calls.</h1>
+          <p class="hero-sub" data-i18n="hero_sub">One simple link. Your customers book online, you confirm on WhatsApp in one click, and you automatically collect Google reviews.</p>
+          <div class="hero-cta">
+            <a id="heroStart" class="btn btn-primary btn-lg" href="login.html?mode=signup" data-i18n="cta_start">Start free</a>
+            <a class="btn btn-light btn-lg" href="#how" data-i18n="hero_how">See how it works</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="phone">
+            <div class="ph-screen">
+              <div class="ph-head">
+                <span class="ph-tag" data-i18n="ph_type">Electrician</span>
+                <strong>Star Electric Store</strong>
+              </div>
+              <div class="ph-body">
+                <div class="ph-title" data-i18n="ph_title">Select appointment time</div>
+                <div class="ph-date" dir="ltr">Fri 21 Nov</div>
+                <div class="ph-times" dir="ltr">
+                  <span>9:00 AM</span><span class="sel">10:00 AM</span><span class="taken">11:00 AM</span>
+                  <span>12:00 PM</span><span>2:00 PM</span><span>3:00 PM</span>
+                </div>
+                <div class="ph-btn" data-i18n="ph_btn">Book Appointment</div>
+              </div>
+            </div>
+            <div class="ph-chat" data-i18n="ph_chat">WhatsApp confirmation sent instantly</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== The problem ===== -->
+    <section class="problem">
+      <div class="wrap">
+        <h2 class="section-title reveal" data-i18n="prob_title">Managing appointments on phone calls is exhausting</h2>
+        <div class="prob-grid">
+          <div class="prob reveal">
+            <span class="prob-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23"/></svg></span>
+            <h3 data-i18n="prob1_t">Missing calls while working</h3>
+            <p data-i18n="prob1_d">When your hands are busy on a job, you miss phone calls and lose potential customers to competitors.</p>
+          </div>
+          <div class="prob reveal">
+            <span class="prob-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+            <h3 data-i18n="prob2_t">Messy paper notebooks</h3>
+            <p data-i18n="prob2_d">Schedules get lost, double-bookings happen, and customers forget their appointment times.</p>
+          </div>
+          <div class="prob reveal">
+            <span class="prob-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+            <h3 data-i18n="prob3_t">No online presence</h3>
+            <p data-i18n="prob3_d">Local shops struggle to collect Google reviews or look professional on mobile devices.</p>
+          </div>
+        </div>
+        <p class="prob-end reveal" data-i18n="prob_end">Demha solves all of this with one link.</p>
+      </div>
+    </section>
+
+    <!-- ===== How it works ===== -->
+    <section id="how" class="how">
+      <div class="wrap">
+        <h2 class="section-title reveal" data-i18n="how_title">How Demha works in 3 easy steps</h2>
+        <div class="how-grid">
+          <!-- Step 1 -->
+          <div class="how-step reveal">
+            <span class="how-num">1</span>
+            <h3 data-i18n="how1_t">Create your page</h3>
+            <p data-i18n="how1_d">Sign up in 2 minutes, set your working hours, and get your custom booking link instantly.</p>
+          </div>
+
+          <!-- Desktop Arrow 1 -->
+          <div class="how-arrow-desk" aria-hidden="true">
+            <svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M10 10 Q 50 60 90 30" />
+              <path d="M78 20 L90 30 L80 42" />
+            </svg>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="how-step reveal">
+            <span class="how-num">2</span>
+            <h3 data-i18n="how2_t">Share your link</h3>
+            <p data-i18n="how2_d">Put your link on WhatsApp, Facebook, or your business card. Customers pick an open slot.</p>
+          </div>
+
+          <!-- Desktop Arrow 2 -->
+          <div class="how-arrow-desk" aria-hidden="true">
+            <svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M10 10 Q 50 60 90 30" />
+              <path d="M78 20 L90 30 L80 42" />
+            </svg>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="how-step reveal">
+            <span class="how-num">3</span>
+            <h3 data-i18n="how3_t">Confirm on WhatsApp</h3>
+            <p data-i18n="how3_d">Manage bookings from your dashboard and confirm appointments on WhatsApp with a single tap.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Benefits ===== -->
+    <section id="benefits" class="benefits">
+      <div class="wrap">
+        <h2 class="section-title left reveal" data-i18n="ben_title">Built specifically for local businesses</h2>
+        <p class="section-sub reveal" data-i18n="ben_sub">Everything you need to run your daily schedule professionally.</p>
+
+        <div class="bene-grid reveal">
+          <div id="beneList" class="bene-list"></div>
+          <div id="benePanel" class="bene-panel" aria-live="polite">
+            <div id="panelNum" class="panel-num"></div>
+            <h3 id="panelTitle" class="panel-title"></h3>
+            <p id="panelText" class="panel-text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq" class="faq">
+      <div class="wrap narrow">
+        <h2 class="section-title reveal" data-i18n="faq_title">Frequently asked questions</h2>
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-question" type="button" data-i18n="q1">How do my customers book an appointment?</button>
+            <div class="faq-answer" data-i18n="a1">You share your unique Demha link with them via WhatsApp or social media. They open it on their phone, pick an available date and time slot, and submit their details.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" data-i18n="q2">Do I need a computer to use Demha?</button>
+            <div class="faq-answer" data-i18n="a2">No! Demha is designed to work smoothly on any mobile phone browser so you can manage your bookings right from your pocket.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" data-i18n="q3">How do WhatsApp confirmations work?</button>
+            <div class="faq-answer" data-i18n="a3">When a customer books, their details appear in your dashboard. Clicking the WhatsApp button on any appointment automatically opens WhatsApp with a pre-filled confirmation message ready to send.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" data-i18n="q4">How much does Demha cost?</button>
+            <div class="faq-answer" data-i18n="a4">We offer a 7-day free trial so you can test everything. Afterwards, Pro plans start at just 1,499 PKR per month. Check our pricing page for details.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" data-i18n="q5">Can I change my working hours or services?</button>
+            <div class="faq-answer" data-i18n="a5">Yes, you can update your working days, hours, services, and booking preferences anytime from your Settings page.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" data-i18n="q6">Is my business data secure?</button>
+            <div class="faq-answer" data-i18n="a6">Yes. All data is encrypted and securely stored using enterprise-grade cloud infrastructure. Only you have access to your customer bookings.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="contact">
+      <div class="wrap narrow">
+        <h2 class="section-title reveal" data-i18n="contact_title">Get in touch with us</h2>
+        <p class="section-sub reveal" data-i18n="contact_sub">Have questions or need help setting up? We are here for you.</p>
+        <div class="contact-grid reveal">
+          <div class="contact-card">
+            <h3 data-i18n="contact_get">We are ready to help</h3>
+            <p data-i18n="contact_sub2">Reach out on WhatsApp or email and our team will get back to you promptly.</p>
+          </div>
+          <div class="contact-card contact-reach">
+            <h3 data-i18n="contact_reach">Direct Contact</h3>
+            <p class="contact-item"><strong data-i18n="contact_phone">Phone / WhatsApp:</strong> <span dir="ltr">+923206603904</span></p>
+            <p class="contact-item"><strong data-i18n="contact_email">Email:</strong> ahmadhassannazeer111@gmail.com</p>
+            <a href="https://wa.me/923206603904" target="_blank" rel="noopener" class="btn btn-primary btn-lg contact-wa" data-i18n="contact_whatsapp">Chat on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div class="foot-about">
+        <a class="brand" href="#top">Demha</a>
+        <p data-i18n="foot_about">Demha helps local businesses take online bookings, confirm on WhatsApp and collect Google reviews.</p>
+      </div>
+      <nav class="foot-links">
+        <a href="#how" data-i18n="nav_how">How it works</a>
+        <a href="#benefits" data-i18n="nav_benefits">Benefits</a>
+        <a href="pricing.html" data-i18n="nav_pricing">Pricing</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="login.html" data-i18n="nav_login">Log in</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
+      <div id="footContact" class="foot-contact"></div>
+    </div>
+    <div class="wrap foot-bottom">
+      <p id="footRights">&copy; 2026 Demha. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+/* ===== Top bar and progress ===== */
+.topbar {
+  background: var(--blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.25rem;
+}
+.brand {
+  font-family: var(--font-btn);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #fff;
+  text-decoration: none;
+}
+.top-actions { display: flex; gap: 0.6rem; }
+
+.progress { height: 6px; background: var(--blue-soft); }
+.bar {
+  height: 100%;
+  width: 0;
+  background: var(--orange);
+  transition: width 0.35s ease;
+}
+
+/* ===== Wizard ===== */
+.wizard {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 1rem;
+}
+.step-count {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+.step-title { font-size: 1.9rem; color: var(--blue); margin-bottom: 0.4rem; }
+.step-sub { color: var(--muted); margin-bottom: 1.5rem; }
+
+.step-card.in { animation: stepIn 0.35s ease; }
+@keyframes stepIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ===== Inputs ===== */
+.label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+.input {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+.input.big { font-size: 1.1rem; padding: 0.9rem 1rem; }
+.field { margin-bottom: 1.1rem; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.mt { margin-top: 1.25rem; }
+.hint { color: var(--muted); font-size: 0.9rem; margin-top: 0.7rem; }
+
+/* ===== Option buttons ===== */
+.opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+.opt {
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-family: var(--font-btn);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.opt:hover { border-color: var(--blue); }
+.opt.selected {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  color: var(--blue);
+  box-shadow: inset 0 0 0 1.5px var(--blue);
+}
+.opt.big { padding: 1rem 1.2rem; font-size: 1.05rem; text-align: center; }
+.yesno { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.stack { display: grid; gap: 0.6rem; }
+
+/* ===== Tags (services, days) ===== */
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tag {
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-family: var(--font-btn);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.tag:hover { border-color: var(--blue); }
+.tag.selected { background: var(--blue); border-color: var(--blue); color: #fff; }
+.tag.custom { background: var(--orange-soft); border-color: var(--orange); color: #C2410C; }
+
+.add-row { display: flex; gap: 0.6rem; margin-top: 1.25rem; }
+.add-row .input { flex: 1; }
+
+/* ===== Link preview ===== */
+.link-preview {
+  margin-top: 0.4rem;
+  padding: 0.8rem 1rem;
+  background: var(--blue-soft);
+  border-radius: 8px;
+  color: var(--blue);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+/* ===== Error and buttons ===== */
+.error {
+  margin-top: 1rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  background: var(--orange-soft);
+  color: #C2410C;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.nav {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 0 1.25rem;
+  margin-top: 1rem;
+  background: linear-gradient(to top, var(--bg) 70%, transparent);
+}
+.nav .btn { min-width: 120px; padding: 0.8rem 1.4rem; }
+#backBtn.is-hidden { visibility: hidden; }
+.btn.is-busy { opacity: 0.7; pointer-events: none; }
+
+@media (max-width: 480px) {
+  .step-title { font-size: 1.5rem; }
+  .row { grid-template-columns: 1fr; }
+  .nav .btn { flex: 1; }
+}
